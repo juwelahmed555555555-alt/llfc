@@ -144,8 +144,8 @@ select,input[type=number]{font:inherit;padding:4px 6px;border:1px solid var(--li
         <label style="margin:0">Resolution
           <select id="dpi"><option value="300">300 DPI</option><option value="150">150 DPI</option></select>
         </label>
-        <label style="margin:0">Spacing (in) <input type="number" id="gap" step="0.05" min="0" max="1" value="0.2" style="width:70px"></label>
-        <label style="margin:0">Margin (in) <input type="number" id="margin" step="0.05" min="0" max="1" value="0.2" style="width:70px"></label>
+        <label style="margin:0">Spacing (in) <input type="number" id="gap" step="0.05" min="0.1" max="1" value="0.2" style="width:70px"></label>
+        <label style="margin:0">Margin (in) <input type="number" id="margin" step="0.05" min="0.1" max="1" value="0.2" style="width:70px"></label>
       </div>
       <div class="sheetgrid" style="margin-top:12px">
         <div>
@@ -334,14 +334,15 @@ function renderPhoto(p){
   return out;
 }
 
-// Sheet layout: grid of 1.6 x 2 in photos, centred, with spacing and margin from the settings
+// Sheet layout: grid of 1.6 x 2.0 in photos, centred, with spacing and margin from the settings (minimum 0.1 in)
 function spec(){
   const dpi=state.dpi, L=state.orient==='landscape';
   const W=Math.round(A4.w*dpi), H=Math.round(A4.h*dpi), w=L?H:W, h=L?W:H;
-  const gap=clamp(parseFloat($('gap').value)||0,0,1), mar=clamp(parseFloat($('margin').value)||0,0,1);
+  const gap=clamp(parseFloat($('gap').value)||0.2,0.1,1);
+  const mar=clamp(parseFloat($('margin').value)||0.2,0.1,1);
   const pw=Math.round(PH.w*dpi), ph=Math.round(PH.h*dpi), sp=Math.round(gap*dpi), m=Math.round(mar*dpi);
   const cols=Math.max(1,Math.floor((w-2*m+sp)/(pw+sp))), rows=Math.max(1,Math.floor((h-2*m+sp)/(ph+sp)));
-  return {w,h,pw,ph,sp,m,cols,rows,per:cols*rows};
+  return {w,h,pw,ph,sp,m,cols,rows,per:cols*rows,gap,mar};
 }
 function items(){ const a=[]; state.photos.forEach(p=>{ for(let i=0;i<p.copies;i++) a.push(p); }); return a; }
 function pageCount(){ const n=items().length; return n ? Math.ceil(n/spec().per) : 1; }
@@ -383,7 +384,7 @@ function drawSheet(){
   state.page=clamp(state.page,0,pages-1);
   paint($('sheet'), state.page);
   $('pageLbl').textContent=`Page ${state.page+1} of ${pages}`;
-  $('info').textContent=`A4 ${state.orient}, photo 1.6 × 2 in at ${state.dpi} DPI. ${n} photo${n===1?'':'s'} in total, ${S.cols} × ${S.rows} per page, ${pages} page${pages>1?'s':''}.`;
+  $('info').textContent=`A4 ${state.orient}, photo 1.6 × 2.0 in at ${state.dpi} DPI. Spacing ${S.gap} in, margin ${S.mar} in. ${n} photo${n===1?'':'s'} in total, ${S.cols} × ${S.rows} per page, ${pages} page${pages>1?'s':''}.`;
   $('prev').disabled=state.page===0; $('next').disabled=state.page>=pages-1;
 }
 
@@ -426,7 +427,7 @@ ed.onpointerup=ed.onpointercancel=()=>{ drag=null; };
 
 $('orient').onchange=e=>{ state.orient=e.target.value; state.page=0; $('pageSize').textContent=`@page{size:A4 ${state.orient};margin:0}`; drawSheet(); };
 $('dpi').onchange=e=>{ state.dpi=+e.target.value; refresh(); };
-$('gap').onchange=$('margin').onchange=()=>drawSheet();
+$('gap').oninput=$('margin').oninput=()=>drawSheet();
 $('prev').onclick=()=>{ state.page=Math.max(0,state.page-1); drawSheet(); };
 $('next').onclick=()=>{ state.page=Math.min(pageCount()-1,state.page+1); drawSheet(); };
 
