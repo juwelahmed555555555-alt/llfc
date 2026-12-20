@@ -154,7 +154,7 @@ select,input[type=number]{font:inherit;padding:4px 6px;border:1px solid var(--li
         <label>Custom colour <input type="color" id="customBg" value="#ffffff"></label>
         <h3 style="margin-top:14px">Black outline</h3>
         <label><input type="checkbox" id="strokeOn" checked> Enable outline</label>
-        <label>Thickness (px at 300 DPI) <input type="number" id="strokeW" min="1" max="5" value="1"></label>
+        <label>Thickness (px at 300 DPI) <input type="number" id="strokeW" min="2" max="12" value="4"></label>
         <label>Colour <input type="color" id="strokeC" value="#000000"></label>
         <h3 style="margin-top:14px">Adjustments</h3>
         <div class="row">
@@ -173,7 +173,7 @@ select,input[type=number]{font:inherit;padding:4px 6px;border:1px solid var(--li
         <label style="margin:0">Resolution
           <select id="dpi"><option value="300">300 DPI</option><option value="150">150 DPI</option></select>
         </label>
-        <label style="margin:0">Spacing (in) <input type="number" id="gap" step="0.05" min="0.1" max="1" value="0.2" style="width:70px"></label>
+        <label style="margin:0">Spacing (in) <input type="number" id="gap" step="0.05" min="0" max="1" value="0" style="width:70px"></label>
         <label style="margin:0">Margin: 0.2 in on all sides</label>
       </div>
       <div class="sheetgrid" style="margin-top:12px">
@@ -335,7 +335,7 @@ async function addFiles(files){
   for (const f of ok){
     const img=await loadImg(f);
     const p={id:++state.uid, name:f.name.replace(/\.[^.]+$/,''), img, mask:null, copies:4, bg:'original', custom:'#ffffff',
-             pan:{x:0,y:0}, adj:{...DEF}, stroke:true, strokeW:1, strokeColor:'#000000', out:null,
+             pan:{x:0,y:0}, adj:{...DEF}, stroke:true, strokeW:4, strokeColor:'#000000', out:null,
              an:analyze(img), status:'Removing background…'};
     state.photos.push(p);
     if (state.sel<0) state.sel=state.photos.length-1;
@@ -376,7 +376,8 @@ function adjust(d,a){
   }
 }
 
-// Renders one passport photo at the chosen resolution. The outline is drawn fully inside the 1.6 x 2.0 in boundary.
+// Renders one passport photo at the chosen resolution.
+// The black outline sits on the photo's edge, with a white inset inside it.
 function renderPhoto(p){
   const dpi=state.dpi, ow=Math.round(PH.w*dpi), oh=Math.round(PH.h*dpi), r=cropRect(p);
   const sub=document.createElement('canvas'); sub.width=ow; sub.height=oh;
@@ -397,18 +398,22 @@ function renderPhoto(p){
   if (col){ g.fillStyle=col; g.fillRect(0,0,ow,oh); }
   g.drawImage(sub,0,0);
   if (p.stroke){
-    const lw=Math.max(1,Math.round(p.strokeW*dpi/300)), half=lw/2;
+    const lw=Math.max(2,Math.round(p.strokeW*dpi/300));
+    const pad=lw+Math.round(0.03*dpi);
+    g.fillStyle='#FFFFFF';
+    g.fillRect(0,0,ow,pad); g.fillRect(0,oh-pad,ow,pad);
+    g.fillRect(0,0,pad,oh); g.fillRect(ow-pad,0,pad,oh);
     g.strokeStyle=p.strokeColor; g.lineWidth=lw;
-    g.strokeRect(half, half, ow-lw, oh-lw);
+    g.strokeRect(lw/2, lw/2, ow-lw, oh-lw);
   }
   return out;
 }
 
-// Sheet layout: 1.6 x 2.0 in photos in a grid, 0.2 in margin on all sides, spacing from the Spacing field (minimum 0.1 in)
+// Sheet layout: photos in a grid with a 0.2 in margin on all sides. Spacing defaults to 0, so photos touch.
 function spec(){
   const dpi=state.dpi, L=state.orient==='landscape';
   const W=Math.round(A4.w*dpi), H=Math.round(A4.h*dpi), w=L?H:W, h=L?W:H;
-  const gap=clamp(parseFloat($('gap').value)||0.2,0.1,1);
+  const gv=parseFloat($('gap').value); const gap=isNaN(gv)?0:clamp(gv,0,1);
   const pw=Math.round(PH.w*dpi), ph=Math.round(PH.h*dpi);
   const sp=Math.round(gap*dpi), m=Math.round(MARGIN*dpi);
   const cols=Math.max(1,Math.floor((w-2*m+sp)/(pw+sp)));
@@ -496,7 +501,7 @@ $('centerBtn').onclick=()=>{ const p=cur(); if(p){ p.pan={x:0,y:0}; touch(); } }
 $('swatches').onclick=e=>{ const p=cur(), k=e.target.dataset.bg; if(p&&k){ p.bg=k; touch(); } };
 $('customBg').oninput=e=>{ const p=cur(); if(p){ p.custom=e.target.value; p.bg='custom'; touch(); } };
 $('strokeOn').onchange=e=>{ const p=cur(); if(p){ p.stroke=e.target.checked; touch(); } };
-$('strokeW').oninput=e=>{ const p=cur(); if(p){ p.strokeW=clamp(+e.target.value||1,1,5); touch(); } };
+$('strokeW').oninput=e=>{ const p=cur(); if(p){ p.strokeW=clamp(+e.target.value||4,2,12); touch(); } };
 $('strokeC').oninput=e=>{ const p=cur(); if(p){ p.strokeColor=e.target.value; touch(); } };
 $('auto').onclick=()=>{ const p=cur(); if(!p) return; Object.assign(p.adj,p.an.a); touch(); };
 $('resetAll').onclick=()=>{ const p=cur(); if(!p) return; p.adj={...DEF}; p.pan={x:0,y:0}; touch(); };
