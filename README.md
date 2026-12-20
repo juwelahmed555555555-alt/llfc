@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Personal digital service platform with a passport photo maker, agreement letter and CV tools in development, and a My files section for saved work.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600&family=Noto+Naskh+Arabic:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/selfie_segmentation.js" crossorigin="anonymous"></script>
 <style id="pageSize">@page{size:A4 portrait;margin:0}</style>
 <style>
@@ -18,28 +18,38 @@ body{margin:0;font:15px/1.5 'Instrument Sans',system-ui,sans-serif;color:var(--i
 h1,h2,h3,.brand{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em;margin:0}
 a{color:inherit}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;flex-wrap:wrap}
-.brand{font-size:18px;font-weight:700;text-decoration:none}
-.ar{font-family:'Noto Naskh Arabic',serif;color:var(--blue);font-size:18px;font-weight:600}
-.top nav{display:flex;gap:16px;font-size:14px}
+
+/* Header */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.brand{font-size:17px;font-weight:700;text-decoration:none}
+.ar{font-family:'Noto Naskh Arabic',serif;color:var(--blue);font-size:18px;font-weight:700}
+.top nav{display:flex;gap:18px;font-size:14px}
 .top nav a{text-decoration:none;color:var(--muted)}
 .top nav a:hover{color:var(--ink)}
-.hero{padding:48px 0 32px}
-.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.05;max-width:18ch}
-.hero .ar{font-size:28px;margin:12px 0 4px}
-.tagline{color:var(--muted);margin:0 0 14px;font-size:14px}
-.lead{color:var(--muted);font-size:18px;margin:4px 0 0}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin:32px 0 56px}
-.tile{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:16px;padding:24px;background:#fff;text-decoration:none;min-height:170px;transition:border-color .2s,transform .2s}
-.tile:hover{border-color:var(--blue);transform:translateY(-2px)}
+
+/* Home */
+.hero{padding:64px 0 48px;text-align:center}
+.hero .tagline{color:var(--muted);font-size:13px;letter-spacing:.02em;margin:0 0 18px}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.08;max-width:18ch;margin:0 auto}
+.hero .ar{font-size:30px;margin:14px 0 8px}
+.hero .lead{color:var(--muted);font-size:17px;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;padding-bottom:72px}
+.tile{position:relative;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:20px;padding:26px;background:#fff;text-decoration:none;min-height:230px;transition:border-color .2s,box-shadow .2s}
+.tile:hover{border-color:var(--blue);box-shadow:0 10px 30px rgba(29,78,216,.08)}
+.tile .icon{width:64px;height:64px;color:var(--blue);background:var(--blue-soft);border-radius:16px;padding:10px;margin-bottom:6px}
+.tile .icon svg{width:100%;height:100%;display:block}
 .tile h2{font-size:21px}
 .tile p{color:var(--muted);margin:0;font-size:14px}
 .tile .go{margin-top:auto;color:var(--blue);font-weight:600;font-size:14px}
-.tile.soon{opacity:.55;cursor:default}
+.tile.soon{cursor:default;background:var(--mist);border-color:transparent}
+.tile.soon:hover{box-shadow:none;border-color:transparent}
+.tile.soon .icon{color:#8a93a3;background:#e6e9ef}
 .tile.soon .go{color:var(--muted);font-weight:500}
-.back{display:inline-block;margin:24px 0 8px;color:var(--blue);text-decoration:none;font-size:14px;font-weight:600}
-.page-title{margin:8px 0 18px;font-size:30px}
-.band{background:var(--mist);padding:8px 0 48px;min-height:70vh}
+
+/* Shared page styles */
+.back{display:inline-block;margin:24px 0 6px;color:var(--blue);text-decoration:none;font-size:14px;font-weight:600}
+.page-title{margin:6px 0 18px;font-size:30px}
+.band{background:var(--mist);padding:8px 0 56px;min-height:70vh}
 .studio{display:grid;grid-template-columns:250px minmax(0,1fr) 290px;gap:16px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
 .panel h3{font-size:17px;margin-bottom:10px}
@@ -107,28 +117,7 @@ select,input[type=number]{font:inherit;padding:4px 6px;border:1px solid var(--li
       <div class="ar">فاردوس</div>
       <p class="lead">Making Everyday Tasks Easier.</p>
     </div>
-    <div class="tiles">
-      <a class="tile" href="#photo">
-        <h2>Passport photo</h2>
-        <p>Create, edit and print passport-size photos on A4.</p>
-        <span class="go">Open</span>
-      </a>
-      <div class="tile soon" aria-disabled="true">
-        <h2>Agreement letter</h2>
-        <p>Write and print agreement letters.</p>
-        <span class="go">Coming soon</span>
-      </div>
-      <div class="tile soon" aria-disabled="true">
-        <h2>CV</h2>
-        <p>Build a clean CV and export it.</p>
-        <span class="go">Coming soon</span>
-      </div>
-      <a class="tile" href="#files">
-        <h2>My files</h2>
-        <p>Your saved photos, in this browser.</p>
-        <span class="go">Open</span>
-      </a>
-    </div>
+    <div class="tiles" id="tiles"></div>
   </div>
 </section>
 
@@ -185,7 +174,7 @@ select,input[type=number]{font:inherit;padding:4px 6px;border:1px solid var(--li
           <select id="dpi"><option value="300">300 DPI</option><option value="150">150 DPI</option></select>
         </label>
         <label style="margin:0">Spacing (in) <input type="number" id="gap" step="0.05" min="0.1" max="1" value="0.2" style="width:70px"></label>
-        <label style="margin:0">Margin (in) <input type="number" id="margin" step="0.05" min="0.1" max="1" value="0.2" style="width:70px"></label>
+        <label style="margin:0">Margin: 0.2 in on all sides</label>
       </div>
       <div class="sheetgrid" style="margin-top:12px">
         <div>
@@ -227,12 +216,34 @@ select,input[type=number]{font:inherit;padding:4px 6px;border:1px solid var(--li
 
 <script>
 const $ = id => document.getElementById(id);
-const PH = {w:1.6, h:2}, A4 = {w:8.27, h:11.69}, ZOOM = 1.2, FKEY = 'fardous-files';
+const PH = {w:1.6, h:2}, A4 = {w:8.27, h:11.69}, ZOOM = 1.2, FKEY = 'fardous-files', MARGIN = 0.2;
 const DEF = {brightness:0, contrast:0, saturation:0, exposure:0, warmth:0, gamma:100};
 const ADJ = [['brightness','Brightness',-100,100],['contrast','Contrast',-100,100],['saturation','Saturation',-100,100],['exposure','Exposure',-100,100],['warmth','Temperature',-100,100],['gamma','Gamma',50,150]];
 const BGS = {original:null, white:'#FFFFFF', light:'#BFDBFE', dark:'#1E3A8A', grey:'#E5E7EB', red:'#C62828', green:'#2E7D32', transparent:null, custom:null};
 const NAMES = {original:'Original', white:'White', light:'Light blue', dark:'Dark blue', grey:'Light grey', red:'Red', green:'Green', transparent:'Transparent', custom:'Custom'};
 const PAGES = ['home','photo','files'];
+
+// Home tiles. Each symbol is a geometric star built from the point count and radii below.
+const TILES = [
+  {href:'#photo', title:'Passport photo', desc:'Crop, enhance and print passport photos on A4.', star:[8,44,30], go:'Open'},
+  {href:null, title:'Agreement letter', desc:'Write and print agreement letters.', star:[10,44,31], go:'Coming soon'},
+  {href:null, title:'CV', desc:'Build a clean CV and export it.', star:[12,44,33], go:'Coming soon'},
+  {href:'#files', title:'My files', desc:'Your saved photos, kept in this browser.', star:[16,44,36], go:'Open'}
+];
+function starSVG(n, R, r){
+  const pts=[];
+  for (let i=0;i<2*n;i++){
+    const rad=i%2?r:R, a=Math.PI*i/n-Math.PI/2;
+    pts.push((50+rad*Math.cos(a)).toFixed(2)+','+(50+rad*Math.sin(a)).toFixed(2));
+  }
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="${pts.join(' ')}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="50" cy="50" r="${(r*0.42).toFixed(2)}" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>`;
+}
+function renderTiles(){
+  $('tiles').innerHTML = TILES.map(t=>{
+    const inner=`<span class="icon">${starSVG(...t.star)}</span><h2>${t.title}</h2><p>${t.desc}</p><span class="go">${t.go}</span>`;
+    return t.href ? `<a class="tile" href="${t.href}">${inner}</a>` : `<div class="tile soon" aria-disabled="true">${inner}</div>`;
+  }).join('');
+}
 
 const state = {photos:[], sel:-1, dpi:300, orient:'portrait', page:0, queue:Promise.resolve(), uid:0, replaceAt:-1};
 let seg = null;
@@ -245,7 +256,7 @@ const toBlob = (c,t,q) => new Promise(r => c.toBlob(r,t,q));
 function save(blob, name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); }
 async function loadImg(f){ const img=new Image(); img.src=URL.createObjectURL(f); await img.decode(); return img; }
 
-// Page routing (hash-based, so each tool can be added as its own page)
+// Page routing (hash-based)
 function route(){
   const h = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
   PAGES.forEach(p => $(p).hidden = p !== h);
@@ -393,15 +404,16 @@ function renderPhoto(p){
   return out;
 }
 
-// Sheet layout: 1.6 x 2.0 in photos in a centred grid, with spacing and margin (minimum 0.1 in)
+// Sheet layout: 1.6 x 2.0 in photos in a grid, 0.2 in margin on all sides, spacing from the Spacing field (minimum 0.1 in)
 function spec(){
   const dpi=state.dpi, L=state.orient==='landscape';
   const W=Math.round(A4.w*dpi), H=Math.round(A4.h*dpi), w=L?H:W, h=L?W:H;
   const gap=clamp(parseFloat($('gap').value)||0.2,0.1,1);
-  const mar=clamp(parseFloat($('margin').value)||0.2,0.1,1);
-  const pw=Math.round(PH.w*dpi), ph=Math.round(PH.h*dpi), sp=Math.round(gap*dpi), m=Math.round(mar*dpi);
-  const cols=Math.max(1,Math.floor((w-2*m+sp)/(pw+sp))), rows=Math.max(1,Math.floor((h-2*m+sp)/(ph+sp)));
-  return {w,h,pw,ph,sp,m,cols,rows,per:cols*rows,gap,mar};
+  const pw=Math.round(PH.w*dpi), ph=Math.round(PH.h*dpi);
+  const sp=Math.round(gap*dpi), m=Math.round(MARGIN*dpi);
+  const cols=Math.max(1,Math.floor((w-2*m+sp)/(pw+sp)));
+  const rows=Math.max(1,Math.floor((h-2*m+sp)/(ph+sp)));
+  return {w,h,pw,ph,sp,m,cols,rows,per:cols*rows,gap,mar:MARGIN};
 }
 function items(){ const a=[]; state.photos.forEach(p=>{ for(let i=0;i<p.copies;i++) a.push(p); }); return a; }
 function pageCount(){ const n=items().length; return n ? Math.ceil(n/spec().per) : 1; }
@@ -442,7 +454,7 @@ function drawSheet(){
   state.page=clamp(state.page,0,pages-1);
   paint($('sheet'), state.page);
   $('pageLbl').textContent=`Page ${state.page+1} of ${pages}`;
-  $('info').textContent=`A4 ${state.orient}, photo 1.6 × 2.0 in at ${state.dpi} DPI. Spacing ${S.gap} in, margin ${S.mar} in. ${n} photo${n===1?'':'s'} in total, ${S.cols} × ${S.rows} per page, ${pages} page${pages>1?'s':''}.`;
+  $('info').textContent=`A4 ${state.orient}, photo 1.6 × 2.0 in at ${state.dpi} DPI. Margin ${S.mar} in, spacing ${S.gap} in. ${n} photo${n===1?'':'s'} in total, ${S.cols} × ${S.rows} per page, ${pages} page${pages>1?'s':''}.`;
   $('prev').disabled=state.page===0; $('next').disabled=state.page>=pages-1;
 }
 
@@ -507,7 +519,7 @@ ed.onpointerup=ed.onpointercancel=()=>{ drag=null; };
 
 $('orient').onchange=e=>{ state.orient=e.target.value; state.page=0; $('pageSize').textContent=`@page{size:A4 ${state.orient};margin:0}`; drawSheet(); };
 $('dpi').onchange=e=>{ state.dpi=+e.target.value; refresh(); };
-$('gap').oninput=$('margin').oninput=()=>drawSheet();
+$('gap').oninput=()=>drawSheet();
 $('prev').onclick=()=>{ state.page=Math.max(0,state.page-1); drawSheet(); };
 $('next').onclick=()=>{ state.page=Math.min(pageCount()-1,state.page+1); drawSheet(); };
 $('savePhoto').onclick=()=>{ const p=cur(); saveToFiles(p?[p]:[]); };
@@ -561,6 +573,7 @@ $('printBtn').onclick=()=>{
 };
 
 // Start
+renderTiles();
 buildAdjusts();
 refresh();
 route();
