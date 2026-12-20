@@ -4,42 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FARDOUS IS HERE TO HELP YOU</title>
-<meta name="claude:search" content="Personal digital service platform with a passport size photo maker that removes backgrounds, crops to 1.6 by 2 inch, and prints A4 sheets as PDF or PNG.">
+<meta name="claude:search" content="Personal digital service platform with a passport photo maker, agreement letter and CV tools in development, and a My files section for saved work.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600&family=Noto+Naskh+Arabic:wght@600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/selfie_segmentation.js" crossorigin="anonymous"></script>
 <style id="pageSize">@page{size:A4 portrait;margin:0}</style>
 <style>
-:root{--ink:#111418;--muted:#5b6472;--blue:#1d4ed8;--mist:#f3f5f8;--line:#e2e6ed}
+:root{--ink:#111418;--muted:#5b6472;--blue:#1d4ed8;--blue-soft:#eef3ff;--mist:#f3f5f8;--line:#e2e6ed}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;font:15px/1.5 'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:#fff}
 h1,h2,h3,.brand{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em;margin:0}
+a{color:inherit}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;flex-wrap:wrap;gap:8px}
-.brand{font-size:18px;font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;flex-wrap:wrap}
+.brand{font-size:18px;font-weight:700;text-decoration:none}
 .ar{font-family:'Noto Naskh Arabic',serif;color:var(--blue);font-size:18px;font-weight:600}
-.hero{padding:56px 0 40px}
+.top nav{display:flex;gap:16px;font-size:14px}
+.top nav a{text-decoration:none;color:var(--muted)}
+.top nav a:hover{color:var(--ink)}
+.hero{padding:48px 0 32px}
 .hero h1{font-size:clamp(34px,6vw,60px);line-height:1.05;max-width:18ch}
 .hero .ar{font-size:28px;margin:12px 0 4px}
 .tagline{color:var(--muted);margin:0 0 14px;font-size:14px}
 .lead{color:var(--muted);font-size:18px;margin:4px 0 0}
-.services{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:36px}
-.card{border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px;background:#fff}
-.card h2{font-size:22px}
-.card p{color:var(--muted);margin:0}
-.btn,a.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 16px;background:var(--blue);color:#fff;cursor:pointer;align-self:flex-start;text-decoration:none;display:inline-block}
-.ghost{font:inherit;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:9px 14px;background:#fff;color:var(--ink);cursor:pointer}
-.mini{font:inherit;font-size:12px;padding:4px 8px;border-radius:7px;border:1px solid var(--line);background:#fff;cursor:pointer}
-.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-button:disabled{opacity:.4;cursor:default}
-section.band{background:var(--mist);padding:40px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin:32px 0 56px}
+.tile{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:16px;padding:24px;background:#fff;text-decoration:none;min-height:170px;transition:border-color .2s,transform .2s}
+.tile:hover{border-color:var(--blue);transform:translateY(-2px)}
+.tile h2{font-size:21px}
+.tile p{color:var(--muted);margin:0;font-size:14px}
+.tile .go{margin-top:auto;color:var(--blue);font-weight:600;font-size:14px}
+.tile.soon{opacity:.55;cursor:default}
+.tile.soon .go{color:var(--muted);font-weight:500}
+.back{display:inline-block;margin:24px 0 8px;color:var(--blue);text-decoration:none;font-size:14px;font-weight:600}
+.page-title{margin:8px 0 18px;font-size:30px}
+.band{background:var(--mist);padding:8px 0 48px;min-height:70vh}
 .studio{display:grid;grid-template-columns:250px minmax(0,1fr) 290px;gap:16px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
 .panel h3{font-size:17px;margin-bottom:10px}
 .drop{display:block;border:1.5px dashed #aab4c5;border-radius:12px;padding:18px;text-align:center;color:var(--muted);cursor:pointer;margin-bottom:10px;font-size:14px}
-.drop.over{border-color:var(--blue);background:#eef3ff}
+.drop.over{border-color:var(--blue);background:var(--blue-soft)}
 .drop u{color:var(--blue)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
 .list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
@@ -54,7 +59,6 @@ section.band{background:var(--mist);padding:40px 0}
 .guide{position:absolute;left:20%;right:20%;top:11%;bottom:30%;border:2px dashed rgba(29,78,216,.55);border-radius:50%;pointer-events:none}
 .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;padding:20px}
 .crop{display:flex;gap:10px;align-items:center;margin:12px 0;flex-wrap:wrap}
-.crop input[type=range]{flex:1;min-width:120px}
 .muted{color:var(--muted);font-size:13px}
 .swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .sw{font:inherit;font-size:12px;height:38px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
@@ -72,30 +76,66 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .preview{background:#e7eaf0;border-radius:12px;padding:16px;display:flex;justify-content:center}
 #sheet{width:100%;max-width:520px;height:auto;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.12)}
 .pager{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:10px}
+.btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 14px;background:var(--blue);color:#fff;border:1px solid var(--blue);cursor:pointer}
+.ghost{font:inherit;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:9px 14px;background:#fff;color:var(--ink);cursor:pointer}
+.mini{font:inherit;font-size:12px;padding:4px 8px;border-radius:7px;border:1px solid var(--line);background:#fff;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
 select,input[type=number]{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:7px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.fcard{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px;display:flex;flex-direction:column;gap:8px}
+.fcard img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:#f0f2f5}
+.fcard small{color:var(--muted);font-size:12px}
 #printArea{display:none}
 @media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{display:block;position:absolute;left:0;top:0;width:100%;height:100%}#printImg{width:100%;height:100%;object-fit:contain}}
 @media (max-width:980px){.studio,.sheetgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand">FARDOUS IS HERE TO HELP YOU</div>
-    <div class="ar">فاردوس</div>
-  </header>
-  <section class="hero">
-    <p class="tagline">Your Personal Digital Assistance Platform</p>
-    <h1>FARDOUS IS HERE TO HELP YOU</h1>
-    <div class="ar">فاردوس</div>
-    <p class="lead">Making Everyday Tasks Easier.</p>
-    <div class="services" id="services"></div>
-  </section>
-</div>
 
-<section class="band" id="studio">
+<header class="wrap top">
+  <a class="brand" href="#home">FARDOUS IS HERE TO HELP YOU</a>
+  <span class="ar">فاردوس</span>
+  <nav><a href="#home">Home</a><a href="#files">My files</a></nav>
+</header>
+
+<section id="home">
   <div class="wrap">
-    <h2 style="margin-bottom:14px">Passport size photo studio</h2>
+    <div class="hero">
+      <p class="tagline">Your Personal Digital Assistance Platform</p>
+      <h1>FARDOUS IS HERE TO HELP YOU</h1>
+      <div class="ar">فاردوس</div>
+      <p class="lead">Making Everyday Tasks Easier.</p>
+    </div>
+    <div class="tiles">
+      <a class="tile" href="#photo">
+        <h2>Passport photo</h2>
+        <p>Create, edit and print passport-size photos on A4.</p>
+        <span class="go">Open</span>
+      </a>
+      <div class="tile soon" aria-disabled="true">
+        <h2>Agreement letter</h2>
+        <p>Write and print agreement letters.</p>
+        <span class="go">Coming soon</span>
+      </div>
+      <div class="tile soon" aria-disabled="true">
+        <h2>CV</h2>
+        <p>Build a clean CV and export it.</p>
+        <span class="go">Coming soon</span>
+      </div>
+      <a class="tile" href="#files">
+        <h2>My files</h2>
+        <p>Your saved photos, in this browser.</p>
+        <span class="go">Open</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="photo" class="band" hidden>
+  <div class="wrap">
+    <a class="back" href="#home">Back to home</a>
+    <h2 class="page-title">Passport photo studio</h2>
     <div class="studio">
       <aside class="panel">
         <h3>Photos</h3>
@@ -113,8 +153,8 @@ select,input[type=number]{font:inherit;padding:4px 6px;border:1px solid var(--li
           <p class="empty" id="empty">Add a photo to start. Drag the photo to line up the face inside the oval.</p>
         </div>
         <div class="crop">
-          <label style="flex:1;margin:0">Zoom <input type="range" id="zoom" min="1" max="3" step="0.01" value="1.2"></label>
           <button class="ghost" id="centerBtn">Center</button>
+          <span class="muted">Drag the photo to position it.</span>
         </div>
         <div id="analysis"></div>
       </main>
@@ -129,7 +169,7 @@ select,input[type=number]{font:inherit;padding:4px 6px;border:1px solid var(--li
         <label>Colour <input type="color" id="strokeC" value="#000000"></label>
         <h3 style="margin-top:14px">Adjustments</h3>
         <div class="row">
-          <button class="primary" id="auto">Auto enhance</button>
+          <button class="btn" id="auto">Auto enhance</button>
           <button class="ghost" id="resetAll">Reset all</button>
         </div>
         <div id="adjusts"></div>
@@ -159,9 +199,11 @@ select,input[type=number]{font:inherit;padding:4px 6px;border:1px solid var(--li
         <div>
           <p class="muted" id="info"></p>
           <div class="row" style="flex-direction:column;align-items:stretch">
-            <button class="primary" id="dlPdf">Download print-ready PDF</button>
+            <button class="btn" id="dlPdf">Download print-ready PDF</button>
             <button class="ghost" id="dlPng">Download A4 sheets as PNG</button>
             <button class="ghost" id="dlPhotos">Download edited photos</button>
+            <button class="ghost" id="savePhoto">Save this photo to My files</button>
+            <button class="ghost" id="saveAll">Save all photos to My files</button>
             <button class="ghost" id="printBtn">Print</button>
           </div>
           <p class="muted" id="status"></p>
@@ -171,18 +213,26 @@ select,input[type=number]{font:inherit;padding:4px 6px;border:1px solid var(--li
   </div>
 </section>
 
+<section id="files" hidden>
+  <div class="wrap">
+    <a class="back" href="#home">Back to home</a>
+    <h2 class="page-title">My files</h2>
+    <p class="muted">Saved files are kept in this browser only. Clearing site data removes them.</p>
+    <div id="fileList" class="fgrid" style="margin-top:16px"></div>
+  </div>
+</section>
+
 <div id="printArea"><img id="printImg" alt=""></div>
 <input type="file" id="replaceIn" accept="image/jpeg,image/png,image/webp" hidden>
 
 <script>
 const $ = id => document.getElementById(id);
-const PH = {w:1.6, h:2}, A4 = {w:8.27, h:11.69};
+const PH = {w:1.6, h:2}, A4 = {w:8.27, h:11.69}, ZOOM = 1.2, FKEY = 'fardous-files';
 const DEF = {brightness:0, contrast:0, saturation:0, exposure:0, warmth:0, gamma:100};
 const ADJ = [['brightness','Brightness',-100,100],['contrast','Contrast',-100,100],['saturation','Saturation',-100,100],['exposure','Exposure',-100,100],['warmth','Temperature',-100,100],['gamma','Gamma',50,150]];
 const BGS = {original:null, white:'#FFFFFF', light:'#BFDBFE', dark:'#1E3A8A', grey:'#E5E7EB', red:'#C62828', green:'#2E7D32', transparent:null, custom:null};
 const NAMES = {original:'Original', white:'White', light:'Light blue', dark:'Dark blue', grey:'Light grey', red:'Red', green:'Green', transparent:'Transparent', custom:'Custom'};
-// Add a card here to publish a new service on the homepage.
-const SERVICES = [{title:'Passport size photo maker', desc:'Create, edit and print professional passport-size photographs easily.'}];
+const PAGES = ['home','photo','files'];
 
 const state = {photos:[], sel:-1, dpi:300, orient:'portrait', page:0, queue:Promise.resolve(), uid:0, replaceAt:-1};
 let seg = null;
@@ -195,18 +245,26 @@ const toBlob = (c,t,q) => new Promise(r => c.toBlob(r,t,q));
 function save(blob, name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); }
 async function loadImg(f){ const img=new Image(); img.src=URL.createObjectURL(f); await img.decode(); return img; }
 
-// Homepage service cards
-$('services').innerHTML = SERVICES.map(s => `<article class="card"><h2>${s.title}</h2><p>${s.desc}</p><a class="btn" href="#studio">Start creating</a></article>`).join('');
-$('swatches').innerHTML = Object.keys(NAMES).map(k => `<button class="sw" data-bg="${k}" style="${swStyle(k)}">${NAMES[k]}</button>`).join('');
+// Page routing (hash-based, so each tool can be added as its own page)
+function route(){
+  const h = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  PAGES.forEach(p => $(p).hidden = p !== h);
+  if (h==='files') renderFiles();
+  if (h==='photo') drawSheet();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+
+function buildAdjusts(){
+  $('adjusts').innerHTML = ADJ.map(([k,l,mn,mx]) => `<div class="adj"><label>${l}<output id="o_${k}"></output></label><input type="range" id="r_${k}" min="${mn}" max="${mx}" step="1"><button class="mini" data-reset="${k}">Reset</button></div>`).join('');
+  $('swatches').innerHTML = Object.keys(NAMES).map(k => `<button class="sw" data-bg="${k}" style="${swStyle(k)}">${NAMES[k]}</button>`).join('');
+}
 function swStyle(k){
   const c = BGS[k];
   if (c) return `background:${c};color:${['dark','red','green'].includes(k)?'#fff':'#111'}`;
   if (k==='transparent') return 'background:repeating-conic-gradient(#d1d5db 0 25%,#fff 0 50%) 0 0/12px 12px';
   if (k==='original') return 'background:linear-gradient(135deg,#9ca3af,#e5e7eb)';
   return 'background:#fff';
-}
-function buildAdjusts(){
-  $('adjusts').innerHTML = ADJ.map(([k,l,mn,mx]) => `<div class="adj"><label>${l}<output id="o_${k}"></output></label><input type="range" id="r_${k}" min="${mn}" max="${mx}" step="1"><button class="mini" data-reset="${k}">Reset</button></div>`).join('');
 }
 
 // Image analysis: measures the real photo and proposes moderate corrections
@@ -266,7 +324,7 @@ async function addFiles(files){
   for (const f of ok){
     const img=await loadImg(f);
     const p={id:++state.uid, name:f.name.replace(/\.[^.]+$/,''), img, mask:null, copies:4, bg:'original', custom:'#ffffff',
-             zoom:1.2, pan:{x:0,y:0}, adj:{...DEF}, stroke:true, strokeW:1, strokeColor:'#000000', out:null,
+             pan:{x:0,y:0}, adj:{...DEF}, stroke:true, strokeW:1, strokeColor:'#000000', out:null,
              an:analyze(img), status:'Removing background…'};
     state.photos.push(p);
     if (state.sel<0) state.sel=state.photos.length-1;
@@ -286,14 +344,14 @@ $('replaceIn').onchange=async e=>{
 };
 $('clearAll').onclick=()=>{ state.photos=[]; state.sel=-1; refresh(); };
 
-// Geometry: crop is always 4:5; zoom shrinks the window, pan slides it across the photo
+// Crop is always 4:5. Pan moves the window across the photo; zoom is fixed for a consistent face size.
 function cropRect(p){
   const iw=p.img.naturalWidth, ih=p.img.naturalHeight;
-  const base=Math.min(ih, iw*1.25), ch=base/p.zoom, cw=ch*0.8;
+  const base=Math.min(ih, iw*1.25), ch=base/ZOOM, cw=ch*0.8;
   return {x:(iw-cw)/2*(1+p.pan.x), y:(ih-ch)/2*(1+p.pan.y), cw, ch, iw, ih};
 }
 
-// Pixel adjustments (applied to the subject only, before the background is added)
+// Pixel adjustments (subject only, before the background is added)
 function adjust(d,a){
   const f=2**(a.exposure/100), b=a.brightness*2.55, c=(100+a.contrast)/100, s=(100+a.saturation)/100, w=a.warmth*0.6, e=100/a.gamma;
   const cl=v=>v<0?0:v>255?255:v;
@@ -307,7 +365,7 @@ function adjust(d,a){
   }
 }
 
-// Renders one passport photo at the chosen resolution: crop, adjust, background, outline
+// Renders one passport photo at the chosen resolution. The outline is drawn fully inside the 1.6 x 2.0 in boundary.
 function renderPhoto(p){
   const dpi=state.dpi, ow=Math.round(PH.w*dpi), oh=Math.round(PH.h*dpi), r=cropRect(p);
   const sub=document.createElement('canvas'); sub.width=ow; sub.height=oh;
@@ -328,13 +386,14 @@ function renderPhoto(p){
   if (col){ g.fillStyle=col; g.fillRect(0,0,ow,oh); }
   g.drawImage(sub,0,0);
   if (p.stroke){
-    const lw=Math.max(1,Math.round(p.strokeW*dpi/300));
-    g.strokeStyle=p.strokeColor; g.lineWidth=lw; g.strokeRect(lw/2,lw/2,ow-lw,oh-lw);
+    const lw=Math.max(1,Math.round(p.strokeW*dpi/300)), half=lw/2;
+    g.strokeStyle=p.strokeColor; g.lineWidth=lw;
+    g.strokeRect(half, half, ow-lw, oh-lw);
   }
   return out;
 }
 
-// Sheet layout: grid of 1.6 x 2.0 in photos, centred, with spacing and margin from the settings (minimum 0.1 in)
+// Sheet layout: 1.6 x 2.0 in photos in a centred grid, with spacing and margin (minimum 0.1 in)
 function spec(){
   const dpi=state.dpi, L=state.orient==='landscape';
   const W=Math.round(A4.w*dpi), H=Math.round(A4.h*dpi), w=L?H:W, h=L?W:H;
@@ -370,8 +429,7 @@ function syncControls(){
   const p=cur();
   if (!p){ $('analysis').innerHTML=''; return; }
   ADJ.forEach(([k])=>{ $('r_'+k).value=p.adj[k]; $('o_'+k).textContent=p.adj[k]; });
-  $('zoom').value=p.zoom; $('strokeOn').checked=p.stroke; $('strokeW').value=p.strokeW;
-  $('strokeC').value=p.strokeColor; $('customBg').value=p.custom;
+  $('strokeOn').checked=p.stroke; $('strokeW').value=p.strokeW; $('strokeC').value=p.strokeColor; $('customBg').value=p.custom;
   document.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on', b.dataset.bg===p.bg));
   const a=p.an.a, sg=v=>(v>0?'+':'')+v;
   $('analysis').innerHTML = `<h4>Photo analysis</h4><ul>${p.an.notes.map(x=>`<li>${x}</li>`).join('')}</ul><p>We recommend brightness ${sg(a.brightness)}%, contrast ${sg(a.contrast)}%, saturation ${sg(a.saturation)}%. Adjustments stay moderate so skin tones remain natural.</p>`;
@@ -388,6 +446,29 @@ function drawSheet(){
   $('prev').disabled=state.page===0; $('next').disabled=state.page>=pages-1;
 }
 
+// My files: saved in this browser's localStorage
+function getFiles(){ try { return JSON.parse(localStorage.getItem(FKEY)||'[]'); } catch(e){ return []; } }
+function putFiles(list){ try { localStorage.setItem(FKEY, JSON.stringify(list)); return true; } catch(e){ return false; } }
+function saveToFiles(list){
+  if (!list.length){ $('status').textContent='Add a photo first.'; return; }
+  const files=getFiles(), now=new Date().toLocaleString();
+  list.forEach(p=>files.unshift({id:Date.now()+'-'+Math.random().toString(36).slice(2,7), name:p.name+' passport', date:now, data:p.out.toDataURL('image/jpeg',0.92)}));
+  $('status').textContent = putFiles(files)
+    ? `Saved ${list.length} photo${list.length>1?'s':''} to My files.`
+    : 'Browser storage is full. Delete some files in My files first.';
+}
+function renderFiles(){
+  const f=getFiles();
+  $('fileList').innerHTML = f.length
+    ? f.map(x=>`<article class="fcard"><img src="${x.data}" alt=""><strong>${esc(x.name)}</strong><small>${esc(x.date)}</small><div class="row"><button class="mini" data-dl="${x.id}">Download</button><button class="mini" data-del="${x.id}">Delete</button></div></article>`).join('')
+    : '<p class="muted">No saved files yet. Save a passport photo from the photo studio.</p>';
+}
+$('fileList').onclick=e=>{
+  const d=e.target.dataset, f=getFiles();
+  if (d.dl){ const x=f.find(i=>i.id===d.dl); if(x){ const a=document.createElement('a'); a.href=x.data; a.download=x.name+'.jpg'; a.click(); } }
+  if (d.del){ putFiles(f.filter(i=>i.id!==d.del)); renderFiles(); }
+};
+
 // Event wiring
 $('list').onclick=e=>{
   const b=e.target.closest('[data-act]'); if(!b) return;
@@ -399,7 +480,6 @@ $('list').onclick=e=>{
   refresh();
 };
 $('list').oninput=e=>{ if(e.target.dataset.copies!==undefined){ state.photos[+e.target.dataset.copies].copies=clamp(parseInt(e.target.value)||0,0,50); drawSheet(); } };
-$('zoom').oninput=e=>{ const p=cur(); if(p){ p.zoom=+e.target.value; touch(); } };
 $('centerBtn').onclick=()=>{ const p=cur(); if(p){ p.pan={x:0,y:0}; touch(); } };
 $('swatches').onclick=e=>{ const p=cur(), k=e.target.dataset.bg; if(p&&k){ p.bg=k; touch(); } };
 $('customBg').oninput=e=>{ const p=cur(); if(p){ p.custom=e.target.value; p.bg='custom'; touch(); } };
@@ -407,7 +487,7 @@ $('strokeOn').onchange=e=>{ const p=cur(); if(p){ p.stroke=e.target.checked; tou
 $('strokeW').oninput=e=>{ const p=cur(); if(p){ p.strokeW=clamp(+e.target.value||1,1,5); touch(); } };
 $('strokeC').oninput=e=>{ const p=cur(); if(p){ p.strokeColor=e.target.value; touch(); } };
 $('auto').onclick=()=>{ const p=cur(); if(!p) return; Object.assign(p.adj,p.an.a); touch(); };
-$('resetAll').onclick=()=>{ const p=cur(); if(!p) return; p.adj={...DEF}; p.zoom=1.2; p.pan={x:0,y:0}; touch(); };
+$('resetAll').onclick=()=>{ const p=cur(); if(!p) return; p.adj={...DEF}; p.pan={x:0,y:0}; touch(); };
 $('adjusts').addEventListener('input',e=>{ const p=cur(); if(p&&e.target.id.startsWith('r_')){ p.adj[e.target.id.slice(2)]=+e.target.value; touch(); } });
 $('adjusts').addEventListener('click',e=>{ const p=cur(), k=e.target.dataset.reset; if(p&&k){ p.adj[k]=DEF[k]; touch(); } });
 
@@ -430,6 +510,8 @@ $('dpi').onchange=e=>{ state.dpi=+e.target.value; refresh(); };
 $('gap').oninput=$('margin').oninput=()=>drawSheet();
 $('prev').onclick=()=>{ state.page=Math.max(0,state.page-1); drawSheet(); };
 $('next').onclick=()=>{ state.page=Math.min(pageCount()-1,state.page+1); drawSheet(); };
+$('savePhoto').onclick=()=>{ const p=cur(); saveToFiles(p?[p]:[]); };
+$('saveAll').onclick=()=>saveToFiles(state.photos);
 
 // Exports
 async function exportPNG(){
@@ -481,6 +563,7 @@ $('printBtn').onclick=()=>{
 // Start
 buildAdjusts();
 refresh();
+route();
 </script>
 </body>
 </html>
